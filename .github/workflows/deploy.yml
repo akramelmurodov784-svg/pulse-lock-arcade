@@ -28,6 +28,8 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
+      - name: Check build output
+        run: ls -la && ls -la dist || true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
