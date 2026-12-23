@@ -29,11 +29,11 @@ jobs:
       - name: Build
         run: npm run build
       - name: Check build output
-        run: ls -la && ls -la dist || true
+        run: ls -la .output
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .output
 
   deploy:
     needs: build
