@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game structure
+- Game rules (collision, stages, pin layout) live as pure functions in `src/game/engine.ts` with tests in `src/test/engine.test.ts`; the canvas loop in `src/components/PulseLock.tsx` only simulates and draws. Why: rules stay testable without a canvas.
+- Sounds are synthesized in `src/game/audio.ts` with the Web Audio API; add no audio files. Why: the game ships with zero media assets.
